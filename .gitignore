@@ -33,3 +33,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Documentazione Sphinx ###
+_build/
+.venv/

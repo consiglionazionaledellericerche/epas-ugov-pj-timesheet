@@ -1,0 +1,35 @@
+# Configurazione Sphinx della documentazione di ePAS - UGov PJ UWeb Timesheet.
+#
+# Build locale (dalla root del repository):
+#   pip install -r docs/requirements.txt
+#   sphinx-build -W -b html docs _build/html
+
+import os
+
+import docs_cnr_theme
+
+# La versione è quella del servizio, letta dal file VERSION nella root del repository.
+with open(os.path.join(os.path.dirname(__file__), '..', 'VERSION')) as version_file:
+    release = version_file.read().strip()
+version = release
+
+project = 'ePAS - UGov PJ UWeb Timesheet'
+author = 'IIT - Consiglio Nazionale delle Ricerche'
+copyright = '2024-2026 Consiglio Nazionale delle Ricerche'
+
+language = 'it'
+master_doc = 'index'
+source_suffix = '.rst'
+smartquotes = False
+exclude_patterns = ['requirements.txt']
+
+extensions = ['docs_cnr_theme']
+
+html_theme = 'docs_cnr_theme'
+html_theme_path = [docs_cnr_theme.get_html_theme_path()]
+html_title = project
+html_logo = 'logo.png'
+html_favicon = '_static/favicon.ico'
+html_static_path = ['_static']
+html_show_sourcelink = False
+html_copy_source = False
