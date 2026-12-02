@@ -5,7 +5,7 @@
 [![Documentazione](https://img.shields.io/badge/docs-github.io-blue.svg?style=for-the-badge)](https://consiglionazionaledellericerche.github.io/epas-ugov-pj-timesheet/)
 
 *ePAS - UGov PJ UWeb Timesheet* è il servizio che permette di esportare le informazioni presenti in
-[ePAS](https://epas.projects.iit.cnr.it) nelle modalità e formato previsti dal sistema di rendicontazione dei timesheet di Cineca denominato *UGov PJ UWeb Timesheet Intime*.
+[ePAS](https://consiglionazionaledellericerche.github.io/epas/) nelle modalità e formato previsti dal sistema di rendicontazione dei timesheet di Cineca denominato *UGov PJ UWeb Timesheet Intime*.
 
 In particolare permette di esportare le informazioni sul tempo a lavoro e le assenze del personale
 presente in ePAS in una finestra di tempo configurabile.
