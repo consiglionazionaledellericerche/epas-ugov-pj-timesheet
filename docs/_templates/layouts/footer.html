@@ -14,8 +14,8 @@
   ~     You should have received a copy of the GNU Affero General Public License
   ~     along with this program.  If not, see <https://www.gnu.org/licenses/>.
   -->
-{#- Sovrascrive layouts/footer.html di docs_cnr_theme: senza il riquadro "in collaborazione con"
-    Team per la Trasformazione Digitale. -#}
+{#- Sovrascrive layouts/footer.html di docs_cnr_theme: senza i riquadri "in collaborazione con"
+    Team per la Trasformazione Digitale e AGID. -#}
 
 <footer class="footer container-fluid container-fluid--desktop">
   <div class="px-3 pt-md-3 pb-md-2 mx-md-5 mb-4 mb-md-0">
@@ -74,21 +74,7 @@
           </div>
         </a>
       </div>
-      <div class="col-xs-12 col-sm-4 col-lg-3">
-        <span class="d-block m-2 in-collaboration">{{ t.in_collaboration_with }}</span>
-        <a href="https://www.agid.gov.it/" target="_blank" class="d-inline-block" rel="noopener">
-          <div class="d-flex align-items-center">
-            <div class="px-2">
-              <img class="agid-logo--icon" src="{{ pathto('_static/images/agid-logo.svg', 1) }}" alt="{{ site.agid_full }}">
-            </div>
-            <span class="agid-logo--separator border-white border-left"></span>
-            <div class="px-2 agid-logo--text text-white">
-              {{ site.agid_full }}
-            </div>
-          </div>
-        </a>
-      </div>
-      <div class="col-sm-12 col-lg-3 pt-4 pt-sm-5">
+      <div class="col-sm-12 col-lg pt-4 pt-sm-5">
         <div class="text-center text-lg-right social d-flex align-items-center justify-content-center justify-content-lg-end flex-column flex-lg-row">
           <div class="mr-lg-1 mb-2 mb-lg-0">{{ t.follow_us | capitalize }}</div>
           <div>
