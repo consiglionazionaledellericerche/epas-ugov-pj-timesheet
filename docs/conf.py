@@ -40,6 +40,9 @@ html_favicon = '_static/favicon.ico'
 html_static_path = ['_static']
 html_show_sourcelink = False
 html_copy_source = False
+# Template che sovrascrivono quelli di docs_cnr_theme (link nell'intestazione, niente analytics,
+# banner dei cookie e menu "Scarica").
+templates_path = ['_templates']
 # File copiati così come sono nel sito: api/index.html con Redoc.
 html_extra_path = ['_extra']
 
@@ -61,4 +64,7 @@ def copy_openapi_spec(app, exception):
 
 
 def setup(app):
+    # I link del footer del tema (privacy, cookie, note legali) puntano a pagine relative alla
+    # radice del sito, che su github.io non esistono.
+    app.site_data['data']['footer_links'] = []
     app.connect('build-finished', copy_openapi_spec)
