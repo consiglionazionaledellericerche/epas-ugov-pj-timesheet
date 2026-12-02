@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.0.7</version>
+		<version>4.0.10</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>it.cnr.iit.epas.timesheet</groupId>
@@ -15,7 +15,7 @@
 	<description>Servizi di integrazione con UGOV-PJ Timesheet</description>
 	<properties>
 		<java.version>25</java.version>
-		<spring-cloud.version>2025.1.1</spring-cloud.version>
+		<spring-cloud.version>2025.1.5</spring-cloud.version>
 		<org.mapstruct.version>1.6.3</org.mapstruct.version>
 		<jib.maven-plugin.version>3.4.0</jib.maven-plugin.version>
 		<springdoc-openapi.version>3.0.2</springdoc-openapi.version>
