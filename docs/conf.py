@@ -1,10 +1,17 @@
 # Configurazione Sphinx della documentazione di ePAS - UGov PJ UWeb Timesheet.
 #
 # Build locale (dalla root del repository):
+#   ./mvnw test -Dtest=OpenApiSpecTest
 #   pip install -r docs/requirements.txt
 #   sphinx-build -W -b html docs _build/html
+#
+# Il primo comando genera target/openapi/openapi.json, la specifica OpenAPI del servizio da cui
+# è costruita la pagina di riferimento delle API REST (api/index.html).
 
 import os
+import shutil
+
+from sphinx.util import logging
 
 import docs_cnr_theme
 
@@ -33,3 +40,25 @@ html_favicon = '_static/favicon.ico'
 html_static_path = ['_static']
 html_show_sourcelink = False
 html_copy_source = False
+# File copiati così come sono nel sito: api/index.html con Redoc.
+html_extra_path = ['_extra']
+
+OPENAPI_SPEC = os.path.join(os.path.dirname(__file__), '..', 'target', 'openapi', 'openapi.json')
+
+
+def copy_openapi_spec(app, exception):
+    """Copia nel sito la specifica OpenAPI letta da Redoc in api/index.html."""
+    if exception is not None or app.builder.format != 'html':
+        return
+    if not os.path.exists(OPENAPI_SPEC):
+        # Con sphinx-build -W l'avviso fa fallire la build: il riferimento delle API non può
+        # essere pubblicato senza la specifica.
+        logging.getLogger(__name__).warning(
+            'Specifica OpenAPI non trovata in %s: eseguire prima '
+            '"./mvnw test -Dtest=OpenApiSpecTest"', os.path.normpath(OPENAPI_SPEC))
+        return
+    shutil.copyfile(OPENAPI_SPEC, os.path.join(app.outdir, 'api', 'openapi.json'))
+
+
+def setup(app):
+    app.connect('build-finished', copy_openapi_spec)

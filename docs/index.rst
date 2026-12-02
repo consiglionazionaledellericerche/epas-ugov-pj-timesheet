@@ -7,6 +7,8 @@ ePAS - UGov PJ UWeb Timesheet
 
 Il codice sorgente è disponibile su
 `GitHub <https://github.com/consiglionazionaledellericerche/epas-ugov-pj-timesheet>`_.
+L'elenco completo degli endpoint è nel `riferimento delle API REST <api/index.html>`_,
+generato automaticamente dal codice del servizio.
 
 .. toctree::
    :maxdepth: 2

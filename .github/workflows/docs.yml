@@ -1,20 +1,28 @@
 name: Documentazione
 
-# Build della documentazione Sphinx (docs/) in HTML. Sulle PR serve solo a vedere gli errori
-# prima del merge; su main il risultato è pubblicato sul branch gh-pages, da cui GitHub Pages
-# serve https://consiglionazionaledellericerche.github.io/epas-ugov-pj-timesheet/
+# Build della documentazione Sphinx (docs/) in HTML, con il riferimento delle API REST generato
+# dalla specifica OpenAPI del servizio. Sulle PR serve solo a vedere gli errori prima del merge;
+# su main il risultato è pubblicato sul branch gh-pages, da cui GitHub Pages serve
+# https://consiglionazionaledellericerche.github.io/epas-ugov-pj-timesheet/
+#
+# La build parte anche per le modifiche al codice e al pom.xml, così il riferimento delle API
+# REST resta allineato al codice.
 
 on:
   pull_request:
     paths:
       - 'docs/**'
       - 'VERSION'
+      - 'src/main/**'
+      - 'pom.xml'
       - '.github/workflows/docs.yml'
   push:
     branches: [ main ]
     paths:
       - 'docs/**'
       - 'VERSION'
+      - 'src/main/**'
+      - 'pom.xml'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -28,11 +36,23 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       -
         name: Checkout
         uses: actions/checkout@v4
+      -
+        name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+      -
+        # Il test avvia il servizio con il database H2 dei test e salva la specifica OpenAPI
+        # in target/openapi/openapi.json, copiata nel sito da docs/conf.py.
+        name: Specifica OpenAPI
+        run: ./mvnw -B -q test -Dtest=OpenApiSpecTest
       -
         name: Set up Python
         uses: actions/setup-python@v5
@@ -41,8 +61,8 @@ jobs:
           cache: pip
           cache-dependency-path: docs/requirements.txt
       -
-        # -W: gli avvisi di Sphinx (link e riferimenti rotti, errori di sintassi) fanno
-        # fallire la build.
+        # -W: gli avvisi di Sphinx (link e riferimenti rotti, errori di sintassi, specifica
+        # OpenAPI mancante) fanno fallire la build.
         name: Build HTML
         run: |
           pip install -q -r docs/requirements.txt

@@ -22,52 +22,30 @@ richiesta nuove sincronizzazioni e altre operazioni. Gli endpoint sono protetti 
 Auth, con le credenziali impostate nei parametri ``REST_USERNAME`` e ``REST_PASSWORD`` (vedi
 :ref:`parametri-env`).
 
-Amministrazione (``/rest/v1/admin``)
-   ``POST /syncAll``
-      Sincronizza i dati di tutti gli uffici per il periodo configurato. Restituisce ``409``
-      se è già in corso un'altra sincronizzazione.
+Gli endpoint sono raggruppati in tre aree:
 
-   ``POST /officeMonthRecap?officeId=…&year=…&month=…``
-      Sincronizza i dati di un singolo ufficio in un singolo mese.
+``/rest/v1/admin``
+   Operazioni di amministrazione: sincronizzazione di tutti gli uffici o di un singolo ufficio
+   in un mese, caricamento definitivo dei dati tramite le stored procedure, svuotamento della
+   tabella ``IE_PJ_MARCATURE`` e delle cache.
 
-   ``POST /loadDetails``
-      Invoca le stored procedure di caricamento definitivo dei dati.
+``/rest/v1/timesheet``
+   Consultazione dei dati presenti nelle tabelle di frontiera: presenze e assenze, tipi di
+   marcatura, log delle procedure di caricamento e parametri della sincronizzazione.
 
-   ``DELETE /deleteAll``
-      Svuota la tabella ``IE_PJ_MARCATURE``.
+``/rest/v1/epas``
+   Consultazione dei dati letti direttamente da ePAS: uffici attivi e riepiloghi mensili.
 
-   ``DELETE /evictCaches``
-      Svuota le cache, in particolare quella dei tipi di marcatura.
-
-Dati del timesheet (``/rest/v1/timesheet``)
-   ``GET /timeDetails``, ``GET /personTimeDetails?number=…``
-      Presenze e assenze presenti nella tabella ``IE_PJ_MARCATURE``, di tutto il personale o
-      di una persona individuata dalla matricola. I risultati sono paginati.
-
-   ``GET /timeDetailTypes``
-      Tipi di marcatura presenti nella tabella ``IE_PJ_MARCATURE_TIPI``.
-
-   ``GET /logs``
-      Log delle procedure di caricamento (tabella ``IE_PJ_MARCATURE_LOGS``).
-
-   ``GET /config``
-      Parametri della sincronizzazione.
-
-   ``GET /maxId``
-      Massimo id presente nella tabella ``IE_PJ_MARCATURE``.
-
-Dati di ePAS (``/rest/v1/epas``)
-   ``GET /offices``
-      Uffici attivi presenti in ePAS.
-
-   ``GET /officeMonthRecap``
-      Riepilogo mensile di un ufficio, letto direttamente da ePAS.
+L'elenco completo degli endpoint, con parametri e risposte, è nel
+`riferimento delle API REST <api/index.html>`_. La pagina è generata automaticamente dalla
+specifica OpenAPI del servizio a ogni modifica del codice, quindi corrisponde sempre al
+branch ``main``.
 
 OpenAPI e Swagger UI
 --------------------
 
-La descrizione completa delle API REST in formato *OpenAPI* è disponibile all'indirizzo
-``/v3/api-docs``. All'indirizzo ``/swagger-ui/index.html`` è presente l'interfaccia web
+Il servizio in esecuzione espone la descrizione completa delle API REST in formato *OpenAPI*
+all'indirizzo ``/v3/api-docs``. All'indirizzo ``/swagger-ui/index.html`` è presente l'interfaccia web
 *Swagger UI*, che descrive tutti i servizi REST e permette di effettuare le chiamate.
 
 Metriche

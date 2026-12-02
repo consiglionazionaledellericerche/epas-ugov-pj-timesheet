@@ -20,13 +20,20 @@ Documentazione
 --------------
 
 Questa documentazione è scritta in reStructuredText nella cartella ``docs/`` e generata con
-`Sphinx <https://www.sphinx-doc.org>`_. Per generarla in locale:
+`Sphinx <https://www.sphinx-doc.org>`_. Il riferimento delle API REST è invece generato dalla
+specifica OpenAPI del servizio, che il test ``OpenApiSpecTest`` salva in
+``target/openapi/openapi.json``. Per generare la documentazione in locale:
 
 .. code-block:: bash
 
+   ./mvnw test -Dtest=OpenApiSpecTest
    python3 -m venv .venv
    .venv/bin/pip install -r docs/requirements.txt
    .venv/bin/sphinx-build -W -b html docs _build/html
 
-Le modifiche alla cartella ``docs/`` vengono verificate su ogni pull request e, dopo il merge
-su ``main``, pubblicate automaticamente su GitHub Pages.
+La documentazione viene verificata su ogni pull request che modifica ``docs/``, il codice o la
+versione e, dopo il merge su ``main``, pubblicata automaticamente su GitHub Pages.
+
+Le pagine descrittive sono scritte a mano: se una modifica al codice cambia parametri di
+configurazione, task schedulati o comportamento del servizio, aggiorna anche ``docs/`` nella
+stessa pull request.
