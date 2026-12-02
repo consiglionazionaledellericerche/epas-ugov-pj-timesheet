@@ -1,0 +1,7 @@
+---
+document:
+  name: "ePAS - UGov PJ UWeb Timesheet"
+  description: "Servizio di integrazione tra ePAS e UGov PJ UWeb Timesheet di Cineca"
+  github_user: consiglionazionaledellericerche
+  github_repo: epas-ugov-pj-timesheet
+  github_version: main/docs

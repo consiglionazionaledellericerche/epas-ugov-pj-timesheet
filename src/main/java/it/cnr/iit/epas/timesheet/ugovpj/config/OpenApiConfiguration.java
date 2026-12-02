@@ -23,6 +23,10 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.annotations.security.SecuritySchemes;
 import io.swagger.v3.oas.annotations.servers.Server;
+import org.springdoc.core.customizers.OpenApiCustomizer;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.info.BuildProperties;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
@@ -33,9 +37,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @OpenAPIDefinition(
     info = @Info(title = "ePAS UGov PJ Timesheet",
-    version = "0.2.0", 
     description = "ePAS UGov PJ Timesheet è il servizio per l'integrazione dei dati delle presenze/assenze presenti"
-        + "in ePAS con le tabelle di frontiera Oracle di UGov PJ UWeb Timesheet Intime di Cineca"),
+        + " in ePAS con le tabelle di frontiera Oracle di UGov PJ UWeb Timesheet Intime di Cineca"),
     servers = {
         @Server(url = "/", description = "ePAS UGov PJ Timesheet URL")}
     )
@@ -49,5 +52,16 @@ import org.springframework.context.annotation.Configuration;
 public class OpenApiConfiguration {
 
   public static final String BASIC_AUTHENTICATION = "Basic Authentication";
+
+  /**
+   * Imposta nella specifica OpenAPI la versione del servizio, letta da
+   * META-INF/build-info.properties generato dal build Maven. Se il file non c'è (per esempio
+   * avviando il servizio da un IDE senza build Maven) resta la versione di default di springdoc.
+   */
+  @Bean
+  public OpenApiCustomizer versionOpenApiCustomizer(ObjectProvider<BuildProperties> buildProperties) {
+    return openApi -> buildProperties.ifAvailable(
+        build -> openApi.getInfo().setVersion(build.getVersion()));
+  }
 
 }

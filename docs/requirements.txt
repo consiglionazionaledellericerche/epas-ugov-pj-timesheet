@@ -1,0 +1,4 @@
+# Dipendenze per generare la documentazione HTML con Sphinx.
+# Il tema è fissato a un commit: il branch del repository può cambiare.
+sphinx==8.1.3
+docs-cnr-theme @ git+https://github.com/consiglionazionaledellericerche/docs-cnr-theme.git@3901377a045b9040964cc217fc176dafd9b026ee
